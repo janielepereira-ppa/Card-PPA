@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Pagamento · PPA</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark:  #1E4A2E;
+    --green-med:   #4A7C3F;
+    --green-light: #7BAE5A;
+    --green-pale:  #EAF5E4;
+    --magenta:     #C6007E;
+    --lime:        #A8C840;
+    --amber:       #E8A000;
+    --amber-pale:  #FFF8EC;
+    --blue-mid:    #1A4A7A;
+    --blue-pale:   #E3EEF8;
+    --white:       #FFFFFF;
+    --gray-bg:     #F5F7F2;
+    --gray-border: #D4E0CC;
+    --gray-text:   #4A5A44;
+    --dark-text:   #1E2E1E;
+    --radius:      12px;
+    --radius-sm:   8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-bg);
+    color: var(--dark-text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--green-dark);
+    padding: 28px 32px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 200px; height: 200px;
+    background: rgba(168,200,64,0.12);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    right: 20px; top: -10px;
+    width: 120px; height: 120px;
+    background: rgba(198,0,126,0.1);
+    border-radius: 50%;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+    position: relative; z-index: 1;
+  }
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: rgba(168,200,64,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 22px; height: 22px; }
+  .logo-text { color: white; }
+  .logo-text .ppa { font-size: 18px; font-weight: 600; letter-spacing: 1px; }
+  .logo-text .sub { font-size: 9px; font-weight: 400; opacity: 0.7; letter-spacing: 0.5px; }
+  .header h1 {
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    position: relative; z-index: 1;
+  }
+  .header h1 span { color: var(--lime); }
+  .header-sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 11.5px;
+    margin-top: 4px;
+    position: relative; z-index: 1;
+  }
+  .accent-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--magenta) 0%, var(--lime) 100%);
+    margin-top: 20px;
+  }
+
+  /* ── MAIN ── */
+  .main { padding: 20px 20px 32px; max-width: 720px; margin: 0 auto; }
+
+  /* ── SIMULATOR ── */
+  .simulator {
+    background: white;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--lime);
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .sim-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--green-med); text-transform: uppercase; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .sim-label::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--lime); border-radius: 50%;
+    display: inline-block;
+  }
+  .sim-title {
+    font-size: 14px; font-weight: 600; color: var(--dark-text);
+    margin-bottom: 12px;
+  }
+  .sim-input-row {
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  }
+  .sim-input-row label { font-size: 12px; color: var(--gray-text); }
+  .sim-input {
+    flex: 1; min-width: 160px;
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 14px; font-family: 'DM Sans', sans-serif;
+    color: var(--dark-text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .sim-input:focus { border-color: var(--green-med); }
+  .sim-btn {
+    background: var(--green-dark);
+    color: white; border: none;
+    border-radius: var(--radius-sm);
+    padding: 9px 18px;
+    font-size: 13px; font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .sim-btn:hover { background: var(--green-med); }
+  .sim-btn:active { transform: scale(0.97); }
+  .sim-result {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .sim-result.show { display: block; }
+  .sim-result.green { background: var(--green-pale); border-left: 3px solid var(--green-med); color: var(--green-dark); }
+  .sim-result.amber { background: var(--amber-pale); border-left: 3px solid var(--amber); color: #7A5000; }
+  .sim-result.blue  { background: var(--blue-pale);  border-left: 3px solid var(--blue-mid); color: var(--blue-mid); }
+  .sim-result strong { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .sim-result ul { padding-left: 16px; font-size: 12.5px; line-height: 1.7; margin-top: 4px; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.09em;
+    color: var(--green-med); text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 12px;
+  }
+  .section-label::after {
+    content: ''; flex: 1;
+    height: 1px; background: var(--gray-border);
+  }
+
+  /* ── STEP CARDS ── */
+  .step-card {
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-border);
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    display: flex; gap: 16px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .step-card:hover {
+    border-color: var(--green-light);
+    box-shadow: 0 2px 12px rgba(30,74,46,0.08);
+  }
+  .step-num {
+    width: 32px; height: 32px; min-width: 32px;
+    background: var(--green-dark);
+    border-radius: 50%;
+    color: white; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .step-body { flex: 1; }
+  .step-body h3 { font-size: 14px; font-weight: 600; color: var(--dark-text); margin-bottom: 4px; }
+  .step-body p  { font-size: 12.5px; color: var(--gray-text); line-height: 1.55; margin-bottom: 10px; }
+
+  /* tags */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tag {
+    font-size: 11.5px; font-weight: 500; padding: 4px 11px;
+    border-radius: 99px; display: inline-block;
+  }
+  .tag-green { background: var(--green-pale); color: var(--green-dark); }
+  .tag-blue  { background: var(--blue-pale);  color: var(--blue-mid); }
+
+  /* checklist */
+  .checklist { display: flex; flex-direction: column; gap: 6px; }
+  .check-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px;
+    background: var(--gray-bg);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+    font-size: 12.5px; color: var(--gray-text);
+    border: 1.5px solid transparent;
+  }
+  .check-item:hover { background: var(--green-pale); }
+  .check-item.checked {
+    background: var(--green-pale);
+    border-color: var(--green-light);
+    color: var(--green-dark);
+  }
+  .check-box {
+    width: 18px; height: 18px; min-width: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--gray-border);
+    background: white;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .check-item.checked .check-box {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+  }
+  .check-box svg { display: none; }
+  .check-item.checked .check-box svg { display: block; }
+
+  /* ── EXAMPLE BOX ── */
+  .example-box {
+    background: var(--green-pale);
+    border: 1px solid #B8DFA0;
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-top: 10px;
+  }
+  .ex-label {
+    font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--green-med); margin-bottom: 6px;
+  }
+  .ex-title {
+    font-size: 13px; font-weight: 600; color: var(--green-dark);
+    margin-bottom: 10px;
+  }
+  .ex-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  }
+  .ex-field {
+    background: white; border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .ex-field.full { grid-column: 1 / -1; }
+  .ex-field .fl { font-size: 9.5px; color: var(--green-med); font-weight: 600; margin-bottom: 2px; }
+  .ex-field .fv { font-size: 12.5px; color: var(--green-dark); font-weight: 600; }
+
+  /* tip box */
+  .tip {
+    display: flex; gap: 8px; align-items: flex-start;
+    background: var(--blue-pale); border-radius: var(--radius-sm);
+    padding: 10px 12px; margin-top: 10px; font-size: 12px; color: var(--blue-mid);
+    line-height: 1.5;
+  }
+  .tip-icon {
+    width: 18px; height: 18px; min-width: 18px;
+    background: var(--blue-mid); color: white;
+    border-radius: 50%; font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+
+  /* ── FAIXA TABLE ── */
+  .faixa-card {
+    background: white; border-radius: var(--radius);
+    border: 1px solid var(--gray-border);
+    overflow: hidden; margin-bottom: 10px;
+  }
+  .faixa-head {
+    background: var(--green-dark);
+    display: grid; grid-template-columns: 1fr 1.6fr;
+    padding: 10px 16px;
+  }
+  .faixa-head span {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.07em;
+    color: rgba(255,255,255,0.75); text-transform: uppercase;
+  }
+  .faixa-row {
+    display: grid; grid-template-columns: 1fr 1.6fr;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gray-border);
+    align-items: center;
+    transition: background 0.15s;
+  }
+  .faixa-row:last-child { border-bottom: none; }
+  .faixa-row:hover { background: var(--gray-bg); }
+  .faixa-val { font-size: 13px; font-weight: 600; color: var(--dark-text); }
+  .faixa-badge {
+    font-size: 11.5px; font-weight: 500; padding: 4px 10px;
+    border-radius: 6px; display: inline-block;
+  }
+  .badge-green { background: var(--green-pale); color: var(--green-dark); }
+  .badge-amber { background: var(--amber-pale); color: #7A5000; }
+  .badge-blue  { background: var(--blue-pale);  color: var(--blue-mid); }
+
+  /* ── PRAZOS ── */
+  .prazos-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .prazo-card {
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .prazo-card.dark { background: var(--green-dark); }
+  .prazo-card.light { background: white; border: 1px solid var(--gray-border); }
+  .prazo-label { font-size: 11px; margin-bottom: 6px; }
+  .prazo-card.dark .prazo-label { color: var(--lime); }
+  .prazo-card.light .prazo-label { color: var(--green-med); }
+  .prazo-val { font-size: 20px; font-weight: 600; }
+  .prazo-card.dark .prazo-val { color: white; }
+  .prazo-card.light .prazo-val { color: var(--green-dark); }
+
+  /* ── ALERTS ── */
+  .alert {
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    border-left: 3px solid;
+  }
+  .alert-amber { background: var(--amber-pale); border-color: var(--amber); color: #5A3C00; }
+  .alert-blue  { background: var(--blue-pale);  border-color: var(--blue-mid); color: var(--blue-mid); }
+  .alert strong { font-weight: 600; }
+  .contact-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    font-size: 11.5px; padding: 4px 10px;
+    background: white; border: 1px solid #B0CBE8;
+    border-radius: 6px; color: var(--blue-mid);
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    background: var(--gray-border);
+    border-radius: 99px; height: 6px;
+    margin-bottom: 16px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--green-dark), var(--lime));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-size: 11px; color: var(--gray-text);
+    text-align: right; margin-top: -14px; margin-bottom: 14px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-dark);
+    padding: 14px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer span { font-size: 11px; color: rgba(255,255,255,0.55); }
+  footer a { font-size: 11px; color: var(--lime); text-decoration: none; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 500px) {
+    .main { padding: 14px 14px 28px; }
+    .header { padding: 20px 18px 18px; }
+    .header h1 { font-size: 17px; }
+    .ex-grid { grid-template-columns: 1fr; }
+    .prazos-grid { grid-template-columns: 1fr; }
+    .faixa-row { grid-template-columns: 1fr; gap: 4px; }
+    .sim-input-row { flex-direction: column; align-items: stretch; }
+    .sim-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="logo-area">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 3C9 3 6.5 5.5 6.5 8.5c0 2 1 3.8 2.5 4.8V19h6v-5.7c1.5-1 2.5-2.8 2.5-4.8C17.5 5.5 15 3 12 3z" stroke="#A8C840" stroke-width="1.5" fill="none"/>
+          <path d="M9.5 8.5C9.5 7 10.6 5.8 12 5.8" stroke="#A8C840" stroke-width="1.2" stroke-linecap="round"/>
+          <rect x="10" y="19" width="4" height="2" rx="1" fill="#A8C840"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <div class="ppa">PPA</div>
+        <div class="sub">PARCEIROS PELA AMAZÔNIA</div>
+      </div>
+    </div>
+  </div>
+  <h1>O que você precisa para solicitar<br><span>um pagamento?</span></h1>
+  <p class="header-sub">Guia interativo · Área Administrativa e Financeira</p>
+  <div class="accent-bar"></div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIMULADOR -->
+  <div class="simulator">
+    <div class="sim-label">Simulador rápido</div>
+    <div class="sim-title">Qual é o valor da contratação?</div>
+    <div class="sim-input-row">
+      <label for="valor">R$</label>
+      <input class="sim-input" type="number" id="valor" placeholder="Ex: 5000" min="0">
+      <button class="sim-btn" onclick="simular()">Ver o que preciso →</button>
+    </div>
+    <div class="sim-result" id="sim-result"></div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="section-label">Informações obrigatórias</div>
+
+  <div class="step-card">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h3>Documento fiscal</h3>
+      <p>Toda solicitação precisa de um documento fiscal válido emitido pelo fornecedor. Marque o que você tem:</p>
+      <div class="checklist" id="checklist-fiscal">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+          Nota Fiscal (NF ou NFS-e)
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+          Cupom Fiscal
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+          Recibo (para pessoas físicas)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-card">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h3>Classificação orçamentária</h3>
+      <p>Informe os três dados abaixo. Em dúvida, consulte o gerente da sua área ou o responsável pelo orçamento.</p>
+      <div class="tags">
+        <span class="tag tag-blue">Centro de custo (área)</span>
+        <span class="tag tag-blue">Despesa do orçamento</span>
+        <span class="tag tag-blue">Tipo de despesa</span>
+      </div>
+
+      <div class="example-box">
+        <div class="ex-label">Exemplo prático</div>
+        <div class="ex-title">Serviço de diagramação — R$ 2.500,00</div>
+        <div class="ex-grid">
+          <div class="ex-field">
+            <div class="fl">Documento fiscal</div>
+            <div class="fv">Nota Fiscal de Serviço</div>
+          </div>
+          <div class="ex-field">
+            <div class="fl">Valor</div>
+            <div class="fv">R$ 2.500,00</div>
+          </div>
+          <div class="ex-field">
+            <div class="fl">Centro de custo (área)</div>
+            <div class="fv">Comunicação</div>
+          </div>
+          <div class="ex-field">
+            <div class="fl">Tipo de despesa</div>
+            <div class="fv">Designer</div>
+          </div>
+          <div class="ex-field full">
+            <div class="fl">Despesa do orçamento</div>
+            <div class="fv">Relatório de Atividades 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-icon">i</div>
+        <span><strong>Não sabe a classificação?</strong> Consulte o gerente da sua área ou o responsável pelo orçamento <em>antes</em> de enviar a solicitação ao financeiro.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="section-label" style="margin-top:18px">Regras por faixa de valor</div>
+
+  <div class="faixa-card">
+    <div class="faixa-head">
+      <span>Faixa de valor</span>
+      <span>Documentação necessária</span>
+    </div>
+    <div class="faixa-row">
+      <div class="faixa-val">Até R$ 3.000</div>
+      <div><span class="faixa-badge badge-green">Processo simplificado — sem orçamentos ou contrato</span></div>
+    </div>
+    <div class="faixa-row">
+      <div class="faixa-val">R$ 3.001 a R$ 10.000</div>
+      <div><span class="faixa-badge badge-amber">3 orçamentos + justificativa da escolha</span></div>
+    </div>
+    <div class="faixa-row">
+      <div class="faixa-val">Acima de R$ 10.000</div>
+      <div><span class="faixa-badge badge-blue">3 orçamentos + contrato obrigatório</span></div>
+    </div>
+  </div>
+
+  <!-- PRAZOS -->
+  <div class="section-label" style="margin-top:18px">Prazos após envio correto</div>
+
+  <div class="prazos-grid">
+    <div class="prazo-card dark">
+      <div class="prazo-label">Elaboração de contrato</div>
+      <div class="prazo-val">3 a 5 dias úteis</div>
+    </div>
+    <div class="prazo-card light">
+      <div class="prazo-label">Pagamento</div>
+      <div class="prazo-val">3 a 5 dias úteis</div>
+    </div>
+  </div>
+
+  <!-- PROGRESSO DE CHECKLIST -->
+  <div class="section-label" style="margin-top:18px">Sua checklist de envio</div>
+
+  <div class="step-card">
+    <div class="step-num" style="background:var(--green-med)">✓</div>
+    <div class="step-body">
+      <h3>Antes de enviar, confirme:</h3>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="progress-label" id="progress-label">0 de 5 itens</div>
+      <div class="checklist" id="checklist-envio">
+        <div class="check-item" onclick="toggleCheckEnvio(this)">
+          <div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+          Tenho o documento fiscal (nota, cupom ou recibo)
+        </div>
+        <div class="check-item" onclick="toggleCheckEnvio(this)">
+          <div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+          Sei o centro de custo (área) da despesa
+        </div>
+        <div class="check-item" onclick="toggleCheckEnvio(this)">
+          <div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+          Sei o nome da despesa no orçamento da área
+        </div>
+        <div class="check-item" onclick="toggleCheckEnvio(this)">
+          <div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+          Sei o tipo de despesa (ex: designer, consultoria...)
+        </div>
+        <div class="check-item" onclick="toggleCheckEnvio(this)">
+          <div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+          Juntei os orçamentos (se valor acima de R$ 3.000)
+        </div>
+      </div>
+      <div id="checklist-done" style="display:none; margin-top:10px; padding:10px 14px; background:var(--green-pale); border-radius:var(--radius-sm); font-size:12.5px; color:var(--green-dark); font-weight:600;">
+        ✅ Tudo certo! Pode enviar sua solicitação ao financeiro.
+      </div>
+    </div>
+  </div>
+
+  <!-- ALERTS -->
+  <div class="alert alert-amber" style="margin-top:18px">
+    <strong>⚠ Atenção — pagamentos parcelados</strong><br>
+    Pagamentos parcelados acima de R$ 3.000 ou qualquer contratação acima de R$ 10.000 exigem contrato com escopo, cronograma e condições definidos. A primeira parcela só é liberada após assinatura do contrato e emissão da nota fiscal.
+  </div>
+
+  <div class="alert alert-blue">
+    <strong>📬 Dúvidas? Fale com o financeiro:</strong>
+    <div class="contact-chips">
+      <span class="chip">leticia.cabral@ppa.org.br</span>
+      <span class="chip">janiele.pereira@ppa.org</span>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<footer>
+  <span>Plataforma Parceiros pela Amazônia (PPA) · Área Administrativa e Financeira</span>
+  <a href="https://ppa.org.br" target="_blank">ppa.org.br</a>
+</footer>
+
+<script>
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+  }
+
+  function toggleCheckEnvio(el) {
+    el.classList.toggle('checked');
+    const items = document.querySelectorAll('#checklist-envio .check-item');
+    const checked = document.querySelectorAll('#checklist-envio .check-item.checked').length;
+    const total = items.length;
+    const pct = Math.round((checked / total) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = checked + ' de ' + total + ' itens';
+    document.getElementById('checklist-done').style.display = (checked === total) ? 'block' : 'none';
+  }
+
+  function simular() {
+    const raw = document.getElementById('valor').value.trim();
+    const result = document.getElementById('sim-result');
+    result.className = 'sim-result';
+
+    if (!raw || isNaN(raw) || Number(raw) <= 0) {
+      result.innerHTML = '<strong>Informe um valor válido para continuar.</strong>';
+      result.classList.add('show', 'amber');
+      return;
+    }
+
+    const v = Number(raw);
+    let cls, html;
+
+    if (v <= 3000) {
+      cls = 'green';
+      html = `<strong>✅ Processo simplificado</strong>
+      <ul>
+        <li>Não é necessário orçamento formal</li>
+        <li>Não é necessário contrato</li>
+        <li>Envie o documento fiscal + classificação orçamentária</li>
+      </ul>`;
+    } else if (v <= 10000) {
+      cls = 'amber';
+      html = `<strong>⚠ Atenção — documentação necessária</strong>
+      <ul>
+        <li>Colete 3 orçamentos de fornecedores diferentes</li>
+        <li>Elabore uma justificativa da escolha</li>
+        <li>Contrato obrigatório se o pagamento for parcelado</li>
+        <li>Envie o documento fiscal + classificação orçamentária</li>
+      </ul>`;
+    } else {
+      cls = 'blue';
+      html = `<strong>📋 Contratação completa — documentação obrigatória</strong>
+      <ul>
+        <li>Colete 3 orçamentos de fornecedores diferentes</li>
+        <li>Elabore justificativa da escolha do fornecedor</li>
+        <li>Contrato com escopo, cronograma e condições de pagamento (obrigatório)</li>
+        <li>Envie o documento fiscal + classificação orçamentária</li>
+      </ul>`;
+    }
+
+    result.innerHTML = html;
+    result.classList.add('show', cls);
+  }
+
+  document.getElementById('valor').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') simular();
+  });
+</script>
+</body>
+</html>
