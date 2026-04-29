@@ -403,6 +403,108 @@
     .sim-input-row { flex-direction: column; align-items: stretch; }
     .sim-btn { width: 100%; }
   }
+
+  /* ── FORMULÁRIO DE SOLICITAÇÃO ── */
+  .form-section {
+    margin-top: 28px;
+    border-top: 2px solid var(--green-dark);
+    padding-top: 24px;
+  }
+  .form-header {
+    background: var(--green-dark);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .form-header-icon {
+    width: 40px; height: 40px; min-width: 40px;
+    background: rgba(168,200,64,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .form-header h2 { color: white; font-size: 15px; font-weight: 600; margin: 0 0 3px; }
+  .form-header p  { color: rgba(255,255,255,0.65); font-size: 11.5px; margin: 0; }
+  .form-card {
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-border);
+    padding: 20px 22px;
+    margin-bottom: 10px;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-label {
+    font-size: 11px; font-weight: 600; color: var(--green-med);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .form-label span { color: #E24B4A; margin-left: 2px; }
+  .form-input, .form-select, .form-textarea {
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 13px; font-family: 'DM Sans', sans-serif;
+    color: var(--dark-text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: white;
+    width: 100%;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--green-med);
+    box-shadow: 0 0 0 3px rgba(74,124,63,0.1);
+  }
+  .form-textarea { resize: vertical; min-height: 80px; }
+  .form-select { cursor: pointer; }
+  .form-divider {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--gray-text); text-transform: uppercase;
+    margin: 18px 0 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .form-divider::after { content:''; flex:1; height:1px; background:var(--gray-border); }
+  .submit-btn {
+    width: 100%;
+    background: var(--green-dark);
+    color: white; border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px 20px;
+    font-size: 14px; font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 6px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .submit-btn:hover { background: var(--green-med); }
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-btn svg { width: 16px; height: 16px; }
+  .form-success {
+    display: none;
+    background: var(--green-pale);
+    border: 1.5px solid var(--green-light);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    text-align: center;
+    animation: fadeIn 0.4s ease;
+  }
+  .form-success.show { display: block; }
+  .form-success .success-icon {
+    width: 48px; height: 48px;
+    background: var(--green-dark); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+  }
+  .form-success h3 { font-size: 15px; font-weight: 600; color: var(--green-dark); margin: 0 0 6px; }
+  .form-success p  { font-size: 12.5px; color: var(--gray-text); margin: 0; line-height: 1.6; }
+  .required-note { font-size: 11px; color: var(--gray-text); margin-bottom: 16px; }
+  .required-note span { color: #E24B4A; }
+
+  @media (max-width: 500px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
 </style>
 </head>
 <body>
@@ -602,6 +704,109 @@
     </div>
   </div>
 
+
+  <!-- FORMULÁRIO DE SOLICITAÇÃO -->
+  <div class="form-section">
+
+    <div class="form-header">
+      <div class="form-header-icon">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+          <path d="M9 12h6M9 16h6M17 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V5a2 2 0 00-2-2z" stroke="#A8C840" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M9 8h6" stroke="#A8C840" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h2>Formulário de Solicitação de Pagamento</h2>
+        <p>Preencha os dados abaixo — o financeiro receberá tudo por e-mail automaticamente</p>
+      </div>
+    </div>
+
+    <div class="form-card" id="form-container">
+      <p class="required-note">Campos marcados com <span>*</span> são obrigatórios</p>
+
+      <div class="form-grid">
+
+        <!-- Nome do solicitante -->
+        <div class="form-group">
+          <label class="form-label">Nome do solicitante <span>*</span></label>
+          <input class="form-input" type="text" id="f-nome" placeholder="Seu nome completo">
+        </div>
+
+        <!-- Área / Centro de custo -->
+        <div class="form-group">
+          <label class="form-label">Área / Centro de custo <span>*</span></label>
+          <input class="form-input" type="text" id="f-area" placeholder="Ex: Comunicação, Projetos...">
+        </div>
+
+        <!-- Fornecedor -->
+        <div class="form-group">
+          <label class="form-label">Fornecedor <span>*</span></label>
+          <input class="form-input" type="text" id="f-fornecedor" placeholder="Nome do fornecedor ou prestador">
+        </div>
+
+        <!-- Valor -->
+        <div class="form-group">
+          <label class="form-label">Valor (R$) <span>*</span></label>
+          <input class="form-input" type="number" id="f-valor" placeholder="Ex: 2500,00" min="0">
+        </div>
+
+        <!-- Tipo de documento fiscal -->
+        <div class="form-group">
+          <label class="form-label">Tipo de documento fiscal <span>*</span></label>
+          <select class="form-select" id="f-doc">
+            <option value="">Selecione...</option>
+            <option>Nota Fiscal (NF)</option>
+            <option>Nota Fiscal de Serviço (NFS-e)</option>
+            <option>Cupom Fiscal</option>
+            <option>Recibo</option>
+          </select>
+        </div>
+
+        <!-- Tipo de despesa -->
+        <div class="form-group">
+          <label class="form-label">Tipo de despesa <span>*</span></label>
+          <input class="form-input" type="text" id="f-tipo" placeholder="Ex: Designer, Consultoria, Viagem...">
+        </div>
+
+        <!-- Despesa do orçamento -->
+        <div class="form-group full">
+          <label class="form-label">Despesa do orçamento <span>*</span></label>
+          <input class="form-input" type="text" id="f-despesa" placeholder="Ex: Relatório de Atividades 2025">
+        </div>
+
+        <!-- Observações -->
+        <div class="form-group full">
+          <label class="form-label">Observações</label>
+          <textarea class="form-textarea" id="f-obs" placeholder="Informações adicionais, prazo desejado para pagamento, condições especiais..."></textarea>
+        </div>
+
+      </div>
+
+      <div class="form-divider">Documento fiscal</div>
+      <div class="tip" style="margin-bottom:16px">
+        <div class="tip-icon" style="background:var(--green-dark)">📎</div>
+        <span>O documento fiscal (nota, cupom ou recibo) deve ser enviado como anexo diretamente pelo Monday, após o envio desta solicitação.</span>
+      </div>
+
+      <button class="submit-btn" onclick="enviarSolicitacao()">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Enviar solicitação ao financeiro
+      </button>
+    </div>
+
+    <div class="form-success" id="form-success">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" fill="none" width="24" height="24"><polyline points="20,6 9,17 4,12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h3>Solicitação enviada com sucesso!</h3>
+      <p id="success-msg">O e-mail foi aberto com todos os dados preenchidos.<br>Revise e clique em <strong>Enviar</strong> no seu cliente de e-mail.</p>
+      <button onclick="novaSolicitacao()" style="margin-top:14px; background:var(--green-dark); color:white; border:none; border-radius:var(--radius-sm); padding:9px 18px; font-size:13px; font-weight:600; font-family:'DM Sans',sans-serif; cursor:pointer;">
+        Nova solicitação
+      </button>
+    </div>
+
+  </div>
+
 </div><!-- /main -->
 
 <footer>
@@ -674,6 +879,68 @@
   document.getElementById('valor').addEventListener('keypress', function(e) {
     if (e.key === 'Enter') simular();
   });
+
+  function enviarSolicitacao() {
+    const nome     = document.getElementById('f-nome').value.trim();
+    const area     = document.getElementById('f-area').value.trim();
+    const forn     = document.getElementById('f-fornecedor').value.trim();
+    const valor    = document.getElementById('f-valor').value.trim();
+    const doc      = document.getElementById('f-doc').value;
+    const tipo     = document.getElementById('f-tipo').value.trim();
+    const despesa  = document.getElementById('f-despesa').value.trim();
+    const obs      = document.getElementById('f-obs').value.trim();
+
+    if (!nome || !area || !forn || !valor || !doc || !tipo || !despesa) {
+      alert('Por favor, preencha todos os campos obrigatórios (*).');
+      return;
+    }
+
+    const valorFmt = 'R$ ' + parseFloat(valor).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+    const subject = encodeURIComponent('Solicitação de Pagamento — ' + forn + ' · ' + area);
+
+    const body = encodeURIComponent(
+      'Olá, Leticia e Janiele!' +
+      '\n\nSegue abaixo a solicitação de pagamento para análise e processamento.' +
+      '\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' +
+      '\n📋 DADOS DA SOLICITAÇÃO' +
+      '\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' +
+      '\n\n👤 Solicitante: ' + nome +
+      '\n🏢 Área / Centro de custo: ' + area +
+      '\n🏭 Fornecedor: ' + forn +
+      '\n💰 Valor: ' + valorFmt +
+      '\n📄 Tipo de documento fiscal: ' + doc +
+      '\n📂 Despesa do orçamento: ' + despesa +
+      '\n🏷️ Tipo de despesa: ' + tipo +
+      (obs ? '\n\n📝 Observações:\n' + obs : '') +
+      '\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' +
+      '\n📎 DOCUMENTO FISCAL' +
+      '\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' +
+      '\nO documento fiscal será anexado diretamente pelo Monday.' +
+      '\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' +
+      '\nEnviado via Guia Interativo de Pagamentos · PPA'
+    );
+
+    const mailto = 'mailto:leticia.cabral@ppa.org.br,janiele.pereira@ppa.org?subject=' + subject + '&body=' + body;
+    window.location.href = mailto;
+
+    document.getElementById('form-container').style.display = 'none';
+    document.getElementById('form-success').classList.add('show');
+  }
+
+  function novaSolicitacao() {
+    document.getElementById('f-nome').value = '';
+    document.getElementById('f-area').value = '';
+    document.getElementById('f-fornecedor').value = '';
+    document.getElementById('f-valor').value = '';
+    document.getElementById('f-doc').value = '';
+    document.getElementById('f-tipo').value = '';
+    document.getElementById('f-despesa').value = '';
+    document.getElementById('f-obs').value = '';
+    document.getElementById('form-container').style.display = 'block';
+    document.getElementById('form-success').classList.remove('show');
+  }
+
 </script>
 </body>
 </html>
